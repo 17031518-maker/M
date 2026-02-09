@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Historia ❤️</title>
+
+<style>
+:root{
+  --rosa:#ff6f91;
+  --vino:#c9184a;
+  --fondo:#0f0f14;
+  --card:#1c1c26;
+  --texto:#ffffff;
+  --suave:#bdbdbd;
+}
+
+*{
+  box-sizing:border-box;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body{
+  margin:0;
+  background:linear-gradient(180deg,#0f0f14,#1a1a24);
+  color:var(--texto);
+  display:flex;
+  justify-content:center;
+}
+
+.container{
+  max-width:420px;
+  padding:25px 18px 60px;
+  animation:fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+  text-align:center;
+  font-weight:600;
+  letter-spacing:1px;
+  margin-bottom:5px;
+}
+
+.sub{
+  text-align:center;
+  color:var(--suave);
+  font-size:0.9em;
+  margin-bottom:25px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:20px;
+  padding:20px;
+  margin-bottom:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+.tiempo{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+  text-align:center;
+}
+
+.box{
+  background:#242432;
+  border-radius:15px;
+  padding:15px;
+}
+
+.numero{
+  font-size:1.6em;
+  font-weight:600;
+  color:var(--rosa);
+}
+
+.label{
+  font-size:0.8em;
+  color:var(--suave);
+}
+
+.mensaje{
+  min-height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-size:1.05em;
+  line-height:1.4;
+  transition:opacity .4s ease;
+}
+
+.footer{
+  text-align:center;
+  font-size:0.85em;
+  color:var(--suave);
+  margin-top:30px;
+}
+
+.corazon{
+  color:var(--vino);
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Nuestra Historia</h1>
+<p class="sub">Desde el 09 • 11 • 2021</p>
+
+<div class="card">
+  <div class="tiempo">
+    <div class="box">
+      <div class="numero" id="dias">0</div>
+      <div class="label">Días</div>
+    </div>
+    <div class="box">
+      <div class="numero" id="horas">0</div>
+      <div class="label">Horas</div>
+    </div>
+    <div class="box">
+      <div class="numero" id="min">0</div>
+      <div class="label">Minutos</div>
+    </div>
+    <div class="box">
+      <div class="numero" id="seg">0</div>
+      <div class="label">Segundos</div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="mensaje" id="mensaje"></div>
+</div>
+
+<div class="card">
+  <p style="text-align:center;margin-bottom:10px;">
+    🎶 Just The Way You Are – Bruno Mars
+  </p>
+  <iframe style="border-radius:12px"
+    src="https://open.spotify.com/embed/track/7BqBn9nzAq8spo5e7cZ0dJ"
+    width="100%" height="80"
+    frameborder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+</div>
+
+<div class="card">
+  <p style="text-align:center;">
+    Feliz mes, mi amor.<br><br>
+    Elegirte todos los días desde aquel 09 de noviembre  
+    es la decisión más bonita de mi vida.
+  </p>
+</div>
+
+<p class="footer">
+  Hecho con todo mi <span class="corazon">❤</span> solo para ti
+</p>
+
+</div>
+
+<script>
+const inicio = new Date("2021-11-09T00:00:00");
+
+function actualizar(){
+  const ahora = new Date();
+  let diff = ahora - inicio;
+
+  document.getElementById("dias").textContent =
+    Math.floor(diff / (1000*60*60*24));
+  document.getElementById("horas").textContent =
+    Math.floor(diff / (1000*60*60) % 24);
+  document.getElementById("min").textContent =
+    Math.floor(diff / (1000*60) % 60);
+  document.getElementById("seg").textContent =
+    Math.floor(diff / 1000 % 60);
+}
+
+setInterval(actualizar,1000);
+actualizar();
+
+const mensajes = [
+  "Desde que llegaste, todo tiene más sentido ❤️",
+  "Mi lugar favorito siempre es contigo",
+  "El tiempo pasa… pero lo nuestro se hace más fuerte",
+  "Gracias por ser exactamente como eres",
+  "Te amo, hoy y siempre"
+];
+
+let i=0;
+const msg = document.getElementById("mensaje");
+msg.textContent = mensajes[0];
+
+setInterval(()=>{
+  i = (i+1)%mensajes.length;
+  msg.style.opacity=0;
+  setTimeout(()=>{
+    msg.textContent = mensajes[i];
+    msg.style.opacity=1;
+  },400);
+},5000);
+</script>
+
+</body>
+</html>
